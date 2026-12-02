@@ -18,11 +18,10 @@ namespace Qdrant
         public required long M { get; set; }
 
         /// <summary>
-        /// Number of neighbours to consider during the index building. Larger the value - more accurate the search, more time required to build index.
+        /// Number of neighbours to consider during the index building. Larger the value - more accurate the search, more time required to build index. If unset, derived from `indexing_effort`: 64 for `low`, 100 for `medium`, 200 for `high`, 400 for `xhigh`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("ef_construct")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required long EfConstruct { get; set; }
+        public long? EfConstruct { get; set; }
 
         /// <summary>
         /// Minimal size threshold (in KiloBytes) below which full-scan is preferred over HNSW search. This measures the total size of vectors being queried against. When the maximum estimated amount of points that a condition satisfies is smaller than `full_scan_threshold_kb`, the query planner will use full-scan search instead of HNSW index traversal for better performance. Note: 1Kb = 1 vector of size 256
@@ -64,6 +63,18 @@ namespace Qdrant
         public bool? InlineStorage { get; set; }
 
         /// <summary>
+        /// Algorithm that builds the graph. Default: `auto`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("indexing_algorithm")]
+        public global::Qdrant.IndexingAlgorithm? IndexingAlgorithm { get; set; }
+
+        /// <summary>
+        /// How much work the graph build may spend on quality. Sets the parameters of graphs built by PiPNN, and the default `ef_construct` of graphs built by HNSW. Default: `medium`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("indexing_effort")]
+        public global::Qdrant.IndexingEffort? IndexingEffort { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -75,11 +86,11 @@ namespace Qdrant
         /// <param name="m">
         /// Number of edges per node in the index graph. Larger the value - more accurate the search, more space required. Set to 0 to disable the main HNSW graph. Additional payload-aware links may still be built when the effective payload M is positive (see payload_m). This setting alone does not guarantee exact search.
         /// </param>
-        /// <param name="efConstruct">
-        /// Number of neighbours to consider during the index building. Larger the value - more accurate the search, more time required to build index.
-        /// </param>
         /// <param name="fullScanThreshold">
         /// Minimal size threshold (in KiloBytes) below which full-scan is preferred over HNSW search. This measures the total size of vectors being queried against. When the maximum estimated amount of points that a condition satisfies is smaller than `full_scan_threshold_kb`, the query planner will use full-scan search instead of HNSW index traversal for better performance. Note: 1Kb = 1 vector of size 256
+        /// </param>
+        /// <param name="efConstruct">
+        /// Number of neighbours to consider during the index building. Larger the value - more accurate the search, more time required to build index. If unset, derived from `indexing_effort`: 64 for `low`, 100 for `medium`, 200 for `high`, 400 for `xhigh`.
         /// </param>
         /// <param name="maxIndexingThreads">
         /// Number of parallel threads used for background index building. If 0 - automatically select from 8 to 16. Best to keep between 8 and 16 to prevent likelihood of slow building or broken/inefficient HNSW graphs. On small CPUs, less threads are used.<br/>
@@ -94,17 +105,25 @@ namespace Qdrant
         /// <param name="inlineStorage">
         /// Store copies of original and quantized vectors within the HNSW index file. Default: false. Enabling this option will trade the search speed for disk usage by reducing amount of random seeks during the search. Requires quantized vectors to be enabled. Multi-vectors are not supported.
         /// </param>
+        /// <param name="indexingAlgorithm">
+        /// Algorithm that builds the graph. Default: `auto`.
+        /// </param>
+        /// <param name="indexingEffort">
+        /// How much work the graph build may spend on quality. Sets the parameters of graphs built by PiPNN, and the default `ef_construct` of graphs built by HNSW. Default: `medium`.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public HnswConfig(
             long m,
-            long efConstruct,
             long fullScanThreshold,
+            long? efConstruct,
             long? maxIndexingThreads,
             global::Qdrant.Memory? memory,
             long? payloadM,
-            bool? inlineStorage)
+            bool? inlineStorage,
+            global::Qdrant.IndexingAlgorithm? indexingAlgorithm,
+            global::Qdrant.IndexingEffort? indexingEffort)
         {
             this.M = m;
             this.EfConstruct = efConstruct;
@@ -113,6 +132,8 @@ namespace Qdrant
             this.Memory = memory;
             this.PayloadM = payloadM;
             this.InlineStorage = inlineStorage;
+            this.IndexingAlgorithm = indexingAlgorithm;
+            this.IndexingEffort = indexingEffort;
         }
 
         /// <summary>

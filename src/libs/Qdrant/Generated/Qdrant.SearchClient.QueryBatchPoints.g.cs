@@ -570,6 +570,9 @@ namespace Qdrant
         /// </param>
         /// <param name="timeout"></param>
         /// <param name="searches"></param>
+        /// <param name="onError">
+        /// What to do if one of the queries in the batch fails. Default: `fail_batch`
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -578,12 +581,14 @@ namespace Qdrant
             global::System.Collections.Generic.IList<global::Qdrant.QueryRequest> searches,
             global::Qdrant.ReadConsistency? consistency = default,
             int? timeout = default,
+            global::Qdrant.BatchErrorMode? onError = default,
             global::Qdrant.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __request = new global::Qdrant.QueryRequestBatch
             {
                 Searches = searches,
+                OnError = onError,
             };
 
             return await QueryBatchPointsAsync(

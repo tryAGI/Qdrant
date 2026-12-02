@@ -107,13 +107,6 @@ namespace Qdrant
         public bool? TransferRawPayloads { get; set; }
 
         /// <summary>
-        /// Persist proxy segment changes on disk. Prevents pinning the WAL while proxy segments are open. Replays the persisted changes on startup to guarantee data consistency. Required for serverless deployments where storage and compute is separated.<br/>
-        /// Default Value: false
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("persist_proxy_segments")]
-        public bool? PersistProxySegments { get; set; }
-
-        /// <summary>
         /// When `hnsw_config.inline_storage` enabled, use the `GraphInline` vector storage (aka inline-storage without standalone vector storage) for new segments.<br/>
         /// Existing `GraphInline` segments are always readable, regardless of this flag.<br/>
         /// Default Value: true
@@ -129,15 +122,15 @@ namespace Qdrant
         public bool? VersionedDeletes { get; set; }
 
         /// <summary>
-        /// Build the main HNSW graph of large segments with PiPNN instead of inserting point by point. When disabled, PiPNN is *never* used and graphs are built with HNSW. When enabled, PiPNN is used where it applies: segments that are large enough, have no older graph to build from, and whose vectors support it. Only changes how graphs are built: the resulting graph has the same format either way.<br/>
-        /// Disabled by default: PiPNN ignores `ef_construct`, so with it the graph quality of large segments can only be tuned through `m`.<br/>
+        /// Build the main HNSW graph of large segments with PiPNN instead of inserting point by point. When disabled, PiPNN is *never* used and graphs are built with HNSW, whatever the `indexing_algorithm` of the HNSW config. When enabled, the `auto` algorithm uses PiPNN where it applies: segments that are large enough, have no older graph to build from, and whose vectors support it. Only changes how graphs are built: the resulting graph has the same format either way.<br/>
+        /// Disabled by default.<br/>
         /// Default Value: false
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("pipnn_graph_building")]
         public bool? PipnnGraphBuilding { get; set; }
 
         /// <summary>
-        /// Serverless-compatible deployment mode. Implies [`Self::write_segment_manifest`], [`Self::append_only_mutations`], [`Self::compact_bitmask`], [`Self::append_only_storages`], [`Self::compact_logstore_tracker`], [`Self::persist_proxy_segments`] and [`Self::versioned_deletes`].<br/>
+        /// Serverless-compatible deployment mode. Implies [`Self::write_segment_manifest`], [`Self::append_only_mutations`], [`Self::compact_bitmask`], [`Self::append_only_storages`], [`Self::compact_logstore_tracker`] and [`Self::versioned_deletes`].<br/>
         /// Note that this will only be applied when passed into [`init_feature_flags`].<br/>
         /// Default Value: false
         /// </summary>
@@ -212,10 +205,6 @@ namespace Qdrant
         /// Read on the sending side only: nodes accept raw payloads regardless.<br/>
         /// Default Value: true
         /// </param>
-        /// <param name="persistProxySegments">
-        /// Persist proxy segment changes on disk. Prevents pinning the WAL while proxy segments are open. Replays the persisted changes on startup to guarantee data consistency. Required for serverless deployments where storage and compute is separated.<br/>
-        /// Default Value: false
-        /// </param>
         /// <param name="combinedVectorStorage">
         /// When `hnsw_config.inline_storage` enabled, use the `GraphInline` vector storage (aka inline-storage without standalone vector storage) for new segments.<br/>
         /// Existing `GraphInline` segments are always readable, regardless of this flag.<br/>
@@ -226,12 +215,12 @@ namespace Qdrant
         /// Default Value: false
         /// </param>
         /// <param name="pipnnGraphBuilding">
-        /// Build the main HNSW graph of large segments with PiPNN instead of inserting point by point. When disabled, PiPNN is *never* used and graphs are built with HNSW. When enabled, PiPNN is used where it applies: segments that are large enough, have no older graph to build from, and whose vectors support it. Only changes how graphs are built: the resulting graph has the same format either way.<br/>
-        /// Disabled by default: PiPNN ignores `ef_construct`, so with it the graph quality of large segments can only be tuned through `m`.<br/>
+        /// Build the main HNSW graph of large segments with PiPNN instead of inserting point by point. When disabled, PiPNN is *never* used and graphs are built with HNSW, whatever the `indexing_algorithm` of the HNSW config. When enabled, the `auto` algorithm uses PiPNN where it applies: segments that are large enough, have no older graph to build from, and whose vectors support it. Only changes how graphs are built: the resulting graph has the same format either way.<br/>
+        /// Disabled by default.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="serverlessCompatible">
-        /// Serverless-compatible deployment mode. Implies [`Self::write_segment_manifest`], [`Self::append_only_mutations`], [`Self::compact_bitmask`], [`Self::append_only_storages`], [`Self::compact_logstore_tracker`], [`Self::persist_proxy_segments`] and [`Self::versioned_deletes`].<br/>
+        /// Serverless-compatible deployment mode. Implies [`Self::write_segment_manifest`], [`Self::append_only_mutations`], [`Self::compact_bitmask`], [`Self::append_only_storages`], [`Self::compact_logstore_tracker`] and [`Self::versioned_deletes`].<br/>
         /// Note that this will only be applied when passed into [`init_feature_flags`].<br/>
         /// Default Value: false
         /// </param>
@@ -252,7 +241,6 @@ namespace Qdrant
             bool? compactLogstoreTracker,
             bool? transferRawPoints,
             bool? transferRawPayloads,
-            bool? persistProxySegments,
             bool? combinedVectorStorage,
             bool? versionedDeletes,
             bool? pipnnGraphBuilding,
@@ -271,7 +259,6 @@ namespace Qdrant
             this.CompactLogstoreTracker = compactLogstoreTracker;
             this.TransferRawPoints = transferRawPoints;
             this.TransferRawPayloads = transferRawPayloads;
-            this.PersistProxySegments = persistProxySegments;
             this.CombinedVectorStorage = combinedVectorStorage;
             this.VersionedDeletes = versionedDeletes;
             this.PipnnGraphBuilding = pipnnGraphBuilding;

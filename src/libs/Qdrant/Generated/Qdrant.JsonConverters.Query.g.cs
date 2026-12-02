@@ -57,17 +57,20 @@ namespace Qdrant.JsonConverters
             if (__jsonProps.Contains("rrf.k")) __score6++;
             if (__jsonProps.Contains("rrf.weights")) __score6++;
             var __score7 = 0;
-            if (__jsonProps.Contains("defaults")) __score7++;
-            if (__jsonProps.Contains("formula")) __score7++;
+            if (__jsonProps.Contains("dbsf")) __score7++;
+            if (__jsonProps.Contains("dbsf.weights")) __score7++;
             var __score8 = 0;
-            if (__jsonProps.Contains("sample")) __score8++;
+            if (__jsonProps.Contains("defaults")) __score8++;
+            if (__jsonProps.Contains("formula")) __score8++;
             var __score9 = 0;
-            if (__jsonProps.Contains("relevance_feedback")) __score9++;
-            if (__jsonProps.Contains("relevance_feedback.feedback")) __score9++;
-            if (__jsonProps.Contains("relevance_feedback.strategy")) __score9++;
-            if (__jsonProps.Contains("relevance_feedback.target")) __score9++;
+            if (__jsonProps.Contains("sample")) __score9++;
             var __score10 = 0;
-            if (__jsonProps.Contains("text")) __score10++;
+            if (__jsonProps.Contains("relevance_feedback")) __score10++;
+            if (__jsonProps.Contains("relevance_feedback.feedback")) __score10++;
+            if (__jsonProps.Contains("relevance_feedback.strategy")) __score10++;
+            if (__jsonProps.Contains("relevance_feedback.target")) __score10++;
+            var __score11 = 0;
+            if (__jsonProps.Contains("text")) __score11++;
             var __bestScore = 0;
             var __bestIndex = -1;
             if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
@@ -81,6 +84,7 @@ namespace Qdrant.JsonConverters
             if (__score8 > __bestScore) { __bestScore = __score8; __bestIndex = 8; }
             if (__score9 > __bestScore) { __bestScore = __score9; __bestIndex = 9; }
             if (__score10 > __bestScore) { __bestScore = __score10; __bestIndex = 10; }
+            if (__score11 > __bestScore) { __bestScore = __score11; __bestIndex = 11; }
 
             global::Qdrant.NearestQuery? nearest = default;
             global::Qdrant.RecommendQuery? recommend = default;
@@ -89,6 +93,7 @@ namespace Qdrant.JsonConverters
             global::Qdrant.OrderByQuery? orderBy = default;
             global::Qdrant.FusionQuery? fusion = default;
             global::Qdrant.RrfQuery? rrf = default;
+            global::Qdrant.DbsfQuery? dbsf = default;
             global::Qdrant.FormulaQuery? formula = default;
             global::Qdrant.SampleQuery? sample = default;
             global::Qdrant.RelevanceFeedbackQuery? relevanceFeedback = default;
@@ -232,6 +237,25 @@ namespace Qdrant.JsonConverters
                 {
                     try
                     {
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Qdrant.DbsfQuery), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Qdrant.DbsfQuery> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Qdrant.DbsfQuery).Name}");
+                        dbsf = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
+                else if (__bestIndex == 8)
+                {
+                    try
+                    {
                         var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Qdrant.FormulaQuery), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Qdrant.FormulaQuery> ??
                                        throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Qdrant.FormulaQuery).Name}");
                         formula = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
@@ -247,7 +271,7 @@ namespace Qdrant.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 8)
+                else if (__bestIndex == 9)
                 {
                     try
                     {
@@ -266,7 +290,7 @@ namespace Qdrant.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 9)
+                else if (__bestIndex == 10)
                 {
                     try
                     {
@@ -285,7 +309,7 @@ namespace Qdrant.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 10)
+                else if (__bestIndex == 11)
                 {
                     try
                     {
@@ -306,7 +330,7 @@ namespace Qdrant.JsonConverters
                 }
             }
 
-            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
+            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && dbsf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
             {
                 try
                 {
@@ -327,7 +351,7 @@ namespace Qdrant.JsonConverters
                 }
             }
 
-            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
+            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && dbsf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
             {
                 try
                 {
@@ -348,7 +372,7 @@ namespace Qdrant.JsonConverters
                 }
             }
 
-            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
+            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && dbsf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
             {
                 try
                 {
@@ -369,7 +393,7 @@ namespace Qdrant.JsonConverters
                 }
             }
 
-            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
+            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && dbsf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
             {
                 try
                 {
@@ -390,7 +414,7 @@ namespace Qdrant.JsonConverters
                 }
             }
 
-            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
+            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && dbsf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
             {
                 try
                 {
@@ -411,7 +435,7 @@ namespace Qdrant.JsonConverters
                 }
             }
 
-            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
+            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && dbsf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
             {
                 try
                 {
@@ -432,7 +456,7 @@ namespace Qdrant.JsonConverters
                 }
             }
 
-            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
+            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && dbsf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
             {
                 try
                 {
@@ -453,7 +477,28 @@ namespace Qdrant.JsonConverters
                 }
             }
 
-            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
+            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && dbsf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Qdrant.DbsfQuery), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Qdrant.DbsfQuery> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Qdrant.DbsfQuery).Name}");
+                    dbsf = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && dbsf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
             {
                 try
                 {
@@ -474,7 +519,7 @@ namespace Qdrant.JsonConverters
                 }
             }
 
-            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
+            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && dbsf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
             {
                 try
                 {
@@ -495,7 +540,7 @@ namespace Qdrant.JsonConverters
                 }
             }
 
-            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
+            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && dbsf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
             {
                 try
                 {
@@ -516,7 +561,7 @@ namespace Qdrant.JsonConverters
                 }
             }
 
-            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
+            if (nearest == null && recommend == null && discover == null && context == null && orderBy == null && fusion == null && rrf == null && dbsf == null && formula == null && sample == null && relevanceFeedback == null && text == null)
             {
                 try
                 {
@@ -551,6 +596,8 @@ namespace Qdrant.JsonConverters
                 fusion,
 
                 rrf,
+
+                dbsf,
 
                 formula,
 
@@ -614,6 +661,12 @@ namespace Qdrant.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Qdrant.RrfQuery), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Qdrant.RrfQuery?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Qdrant.RrfQuery).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickRrf(), typeInfo);
+            }
+            else if (value.IsDbsf)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Qdrant.DbsfQuery), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Qdrant.DbsfQuery?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Qdrant.DbsfQuery).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickDbsf(), typeInfo);
             }
             else if (value.IsFormula)
             {

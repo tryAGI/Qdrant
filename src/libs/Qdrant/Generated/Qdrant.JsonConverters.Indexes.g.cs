@@ -41,6 +41,8 @@ namespace Qdrant.JsonConverters
             if (__jsonProps.Contains("options")) __score1++;
             if (__jsonProps.Contains("options.ef_construct")) __score1++;
             if (__jsonProps.Contains("options.full_scan_threshold")) __score1++;
+            if (__jsonProps.Contains("options.indexing_algorithm")) __score1++;
+            if (__jsonProps.Contains("options.indexing_effort")) __score1++;
             if (__jsonProps.Contains("options.inline_storage")) __score1++;
             if (__jsonProps.Contains("options.m")) __score1++;
             if (__jsonProps.Contains("options.max_indexing_threads")) __score1++;

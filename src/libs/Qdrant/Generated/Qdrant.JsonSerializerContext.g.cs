@@ -58,6 +58,8 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Memory), TypeInfoPropertyName = "Memory2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Datatype), TypeInfoPropertyName = "Datatype2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.MultiVectorConfig))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IndexingAlgorithm), TypeInfoPropertyName = "IndexingAlgorithm2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IndexingEffort), TypeInfoPropertyName = "IndexingEffort2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ScalarQuantization))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ProductQuantization))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.BinaryQuantization))]
@@ -455,6 +457,7 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.OrderByQuery))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.FusionQuery))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.RrfQuery))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.DbsfQuery))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.FormulaQuery))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.SampleQuery))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.RelevanceFeedbackQuery))]
@@ -470,6 +473,7 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ContextInput), TypeInfoPropertyName = "ContextInput2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Fusion), TypeInfoPropertyName = "Fusion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Rrf))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Dbsf))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Expression), TypeInfoPropertyName = "Expression2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.GeoDistance))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.DatetimeExpression))]
@@ -509,10 +513,6 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Bm25Params))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QuantizationSearchParams))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.AcornSearchParams))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IdfParams))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IdfScope), TypeInfoPropertyName = "IdfScope2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IdfCorpusParams))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QueryRequestBatch))]
     internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -523,8 +523,15 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
         DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
     )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IdfParams))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IdfScope), TypeInfoPropertyName = "IdfScope2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IdfCorpusParams))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QueryRequestBatch))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Qdrant.QueryRequest>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.BatchErrorMode), TypeInfoPropertyName = "BatchErrorMode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QueryResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QueryBatchError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QueryBatchErrorCode), TypeInfoPropertyName = "QueryBatchErrorCode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QueryGroupsRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.WithLookupInterface))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.WithLookup))]
@@ -667,6 +674,8 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Distance?), TypeInfoPropertyName = "NullableDistance2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Memory?), TypeInfoPropertyName = "NullableMemory2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Datatype?), TypeInfoPropertyName = "NullableDatatype2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IndexingAlgorithm?), TypeInfoPropertyName = "NullableIndexingAlgorithm2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IndexingEffort?), TypeInfoPropertyName = "NullableIndexingEffort2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ScalarType?), TypeInfoPropertyName = "NullableScalarType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.CompressionRatio?), TypeInfoPropertyName = "NullableCompressionRatio2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.BinaryQuantizationEncoding?), TypeInfoPropertyName = "NullableBinaryQuantizationEncoding2")]
@@ -779,6 +788,8 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.FeedbackStrategy?), TypeInfoPropertyName = "NullableFeedbackStrategy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.TextInterface?), TypeInfoPropertyName = "NullableTextInterface2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IdfScope?), TypeInfoPropertyName = "NullableIdfScope2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.BatchErrorMode?), TypeInfoPropertyName = "NullableBatchErrorMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QueryBatchErrorCode?), TypeInfoPropertyName = "NullableQueryBatchErrorCode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.FacetValue?), TypeInfoPropertyName = "NullableFacetValue2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.VectorNameConfig?), TypeInfoPropertyName = "NullableVectorNameConfig2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int?))]
@@ -987,6 +998,14 @@ namespace Qdrant
                     || typeToConvert == typeof(global::Qdrant.Memory)
 
                     || typeToConvert == typeof(global::Qdrant.Memory?)
+
+                    || typeToConvert == typeof(global::Qdrant.IndexingAlgorithm)
+
+                    || typeToConvert == typeof(global::Qdrant.IndexingAlgorithm?)
+
+                    || typeToConvert == typeof(global::Qdrant.IndexingEffort)
+
+                    || typeToConvert == typeof(global::Qdrant.IndexingEffort?)
 
                     || typeToConvert == typeof(global::Qdrant.ScalarType)
 
@@ -1264,6 +1283,14 @@ namespace Qdrant
 
                     || typeToConvert == typeof(global::Qdrant.IdfScope?)
 
+                    || typeToConvert == typeof(global::Qdrant.BatchErrorMode)
+
+                    || typeToConvert == typeof(global::Qdrant.BatchErrorMode?)
+
+                    || typeToConvert == typeof(global::Qdrant.QueryBatchErrorCode)
+
+                    || typeToConvert == typeof(global::Qdrant.QueryBatchErrorCode?)
+
                     || typeToConvert == typeof(global::Qdrant.DisabledType)
 
                     || typeToConvert == typeof(global::Qdrant.DisabledType?)
@@ -1315,6 +1342,26 @@ namespace Qdrant
                 if (typeToConvert == typeof(global::Qdrant.Memory?))
                 {
                     return new global::Qdrant.JsonConverters.MemoryNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.IndexingAlgorithm))
+                {
+                    return new global::Qdrant.JsonConverters.IndexingAlgorithmJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.IndexingAlgorithm?))
+                {
+                    return new global::Qdrant.JsonConverters.IndexingAlgorithmNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.IndexingEffort))
+                {
+                    return new global::Qdrant.JsonConverters.IndexingEffortJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.IndexingEffort?))
+                {
+                    return new global::Qdrant.JsonConverters.IndexingEffortNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Qdrant.ScalarType))
@@ -2005,6 +2052,26 @@ namespace Qdrant
                 if (typeToConvert == typeof(global::Qdrant.IdfScope?))
                 {
                     return new global::Qdrant.JsonConverters.IdfScopeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.BatchErrorMode))
+                {
+                    return new global::Qdrant.JsonConverters.BatchErrorModeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.BatchErrorMode?))
+                {
+                    return new global::Qdrant.JsonConverters.BatchErrorModeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.QueryBatchErrorCode))
+                {
+                    return new global::Qdrant.JsonConverters.QueryBatchErrorCodeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.QueryBatchErrorCode?))
+                {
+                    return new global::Qdrant.JsonConverters.QueryBatchErrorCodeNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Qdrant.DisabledType))

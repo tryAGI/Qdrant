@@ -272,6 +272,43 @@ namespace Qdrant
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
+        public global::Qdrant.DbsfQuery? Dbsf { get; init; }
+#else
+        public global::Qdrant.DbsfQuery? Dbsf { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Dbsf))]
+#endif
+        public bool IsDbsf => Dbsf != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickDbsf(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Qdrant.DbsfQuery? value)
+        {
+            value = Dbsf;
+            return IsDbsf;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Qdrant.DbsfQuery PickDbsf() => Dbsf is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Dbsf' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
         public global::Qdrant.FormulaQuery? Formula { get; init; }
 #else
         public global::Qdrant.FormulaQuery? Formula { get; }
@@ -579,6 +616,29 @@ namespace Qdrant
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator Query(global::Qdrant.DbsfQuery value) => new Query((global::Qdrant.DbsfQuery?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Qdrant.DbsfQuery?(Query @this) => @this.Dbsf;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Query(global::Qdrant.DbsfQuery? value)
+        {
+            Dbsf = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Query FromDbsf(global::Qdrant.DbsfQuery? value) => new Query(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator Query(global::Qdrant.FormulaQuery value) => new Query((global::Qdrant.FormulaQuery?)value);
 
         /// <summary>
@@ -679,6 +739,7 @@ namespace Qdrant
             global::Qdrant.OrderByQuery? orderBy,
             global::Qdrant.FusionQuery? fusion,
             global::Qdrant.RrfQuery? rrf,
+            global::Qdrant.DbsfQuery? dbsf,
             global::Qdrant.FormulaQuery? formula,
             global::Qdrant.SampleQuery? sample,
             global::Qdrant.RelevanceFeedbackQuery? relevanceFeedback,
@@ -692,6 +753,7 @@ namespace Qdrant
             OrderBy = orderBy;
             Fusion = fusion;
             Rrf = rrf;
+            Dbsf = dbsf;
             Formula = formula;
             Sample = sample;
             RelevanceFeedback = relevanceFeedback;
@@ -706,6 +768,7 @@ namespace Qdrant
             RelevanceFeedback as object ??
             Sample as object ??
             Formula as object ??
+            Dbsf as object ??
             Rrf as object ??
             Fusion as object ??
             OrderBy as object ??
@@ -726,6 +789,7 @@ namespace Qdrant
             OrderBy?.ToString() ??
             Fusion?.ToString() ??
             Rrf?.ToString() ??
+            Dbsf?.ToString() ??
             Formula?.ToString() ??
             Sample?.ToString() ??
             RelevanceFeedback?.ToString() ??
@@ -737,7 +801,7 @@ namespace Qdrant
         /// </summary>
         public bool Validate()
         {
-            return IsNearest || IsRecommend || IsDiscover || IsContext || IsOrderBy || IsFusion || IsRrf || IsFormula || IsSample || IsRelevanceFeedback || IsText;
+            return IsNearest || IsRecommend || IsDiscover || IsContext || IsOrderBy || IsFusion || IsRrf || IsDbsf || IsFormula || IsSample || IsRelevanceFeedback || IsText;
         }
 
         /// <summary>
@@ -751,6 +815,7 @@ namespace Qdrant
             global::System.Func<global::Qdrant.OrderByQuery, TResult>? orderBy = null,
             global::System.Func<global::Qdrant.FusionQuery, TResult>? fusion = null,
             global::System.Func<global::Qdrant.RrfQuery, TResult>? rrf = null,
+            global::System.Func<global::Qdrant.DbsfQuery, TResult>? dbsf = null,
             global::System.Func<global::Qdrant.FormulaQuery, TResult>? formula = null,
             global::System.Func<global::Qdrant.SampleQuery, TResult>? sample = null,
             global::System.Func<global::Qdrant.RelevanceFeedbackQuery, TResult>? relevanceFeedback = null,
@@ -790,21 +855,25 @@ namespace Qdrant
             {
                 return rrf(__value6);
             }
-            else if (Formula is { } __value7 && formula != null)
+            else if (Dbsf is { } __value7 && dbsf != null)
             {
-                return formula(__value7);
+                return dbsf(__value7);
             }
-            else if (Sample is { } __value8 && sample != null)
+            else if (Formula is { } __value8 && formula != null)
             {
-                return sample(__value8);
+                return formula(__value8);
             }
-            else if (RelevanceFeedback is { } __value9 && relevanceFeedback != null)
+            else if (Sample is { } __value9 && sample != null)
             {
-                return relevanceFeedback(__value9);
+                return sample(__value9);
             }
-            else if (Text is { } __value10 && text != null)
+            else if (RelevanceFeedback is { } __value10 && relevanceFeedback != null)
             {
-                return text(__value10);
+                return relevanceFeedback(__value10);
+            }
+            else if (Text is { } __value11 && text != null)
+            {
+                return text(__value11);
             }
 
             return default(TResult);
@@ -828,6 +897,8 @@ namespace Qdrant
 
             global::System.Action<global::Qdrant.RrfQuery>? rrf = null,
 
+            global::System.Action<global::Qdrant.DbsfQuery>? dbsf = null,
+
             global::System.Action<global::Qdrant.FormulaQuery>? formula = null,
 
             global::System.Action<global::Qdrant.SampleQuery>? sample = null,
@@ -870,21 +941,25 @@ namespace Qdrant
             {
                 rrf?.Invoke(__value6);
             }
-            else if (Formula is { } __value7)
+            else if (Dbsf is { } __value7)
             {
-                formula?.Invoke(__value7);
+                dbsf?.Invoke(__value7);
             }
-            else if (Sample is { } __value8)
+            else if (Formula is { } __value8)
             {
-                sample?.Invoke(__value8);
+                formula?.Invoke(__value8);
             }
-            else if (RelevanceFeedback is { } __value9)
+            else if (Sample is { } __value9)
             {
-                relevanceFeedback?.Invoke(__value9);
+                sample?.Invoke(__value9);
             }
-            else if (Text is { } __value10)
+            else if (RelevanceFeedback is { } __value10)
             {
-                text?.Invoke(__value10);
+                relevanceFeedback?.Invoke(__value10);
+            }
+            else if (Text is { } __value11)
+            {
+                text?.Invoke(__value11);
             }
         }
 
@@ -899,6 +974,7 @@ namespace Qdrant
             global::System.Action<global::Qdrant.OrderByQuery>? orderBy = null,
             global::System.Action<global::Qdrant.FusionQuery>? fusion = null,
             global::System.Action<global::Qdrant.RrfQuery>? rrf = null,
+            global::System.Action<global::Qdrant.DbsfQuery>? dbsf = null,
             global::System.Action<global::Qdrant.FormulaQuery>? formula = null,
             global::System.Action<global::Qdrant.SampleQuery>? sample = null,
             global::System.Action<global::Qdrant.RelevanceFeedbackQuery>? relevanceFeedback = null,
@@ -938,21 +1014,25 @@ namespace Qdrant
             {
                 rrf?.Invoke(__value6);
             }
-            else if (Formula is { } __value7)
+            else if (Dbsf is { } __value7)
             {
-                formula?.Invoke(__value7);
+                dbsf?.Invoke(__value7);
             }
-            else if (Sample is { } __value8)
+            else if (Formula is { } __value8)
             {
-                sample?.Invoke(__value8);
+                formula?.Invoke(__value8);
             }
-            else if (RelevanceFeedback is { } __value9)
+            else if (Sample is { } __value9)
             {
-                relevanceFeedback?.Invoke(__value9);
+                sample?.Invoke(__value9);
             }
-            else if (Text is { } __value10)
+            else if (RelevanceFeedback is { } __value10)
             {
-                text?.Invoke(__value10);
+                relevanceFeedback?.Invoke(__value10);
+            }
+            else if (Text is { } __value11)
+            {
+                text?.Invoke(__value11);
             }
         }
 
@@ -977,6 +1057,8 @@ namespace Qdrant
                 typeof(global::Qdrant.FusionQuery),
                 Rrf,
                 typeof(global::Qdrant.RrfQuery),
+                Dbsf,
+                typeof(global::Qdrant.DbsfQuery),
                 Formula,
                 typeof(global::Qdrant.FormulaQuery),
                 Sample,
@@ -1008,6 +1090,7 @@ namespace Qdrant
                 global::System.Collections.Generic.EqualityComparer<global::Qdrant.OrderByQuery?>.Default.Equals(OrderBy, other.OrderBy) &&
                 global::System.Collections.Generic.EqualityComparer<global::Qdrant.FusionQuery?>.Default.Equals(Fusion, other.Fusion) &&
                 global::System.Collections.Generic.EqualityComparer<global::Qdrant.RrfQuery?>.Default.Equals(Rrf, other.Rrf) &&
+                global::System.Collections.Generic.EqualityComparer<global::Qdrant.DbsfQuery?>.Default.Equals(Dbsf, other.Dbsf) &&
                 global::System.Collections.Generic.EqualityComparer<global::Qdrant.FormulaQuery?>.Default.Equals(Formula, other.Formula) &&
                 global::System.Collections.Generic.EqualityComparer<global::Qdrant.SampleQuery?>.Default.Equals(Sample, other.Sample) &&
                 global::System.Collections.Generic.EqualityComparer<global::Qdrant.RelevanceFeedbackQuery?>.Default.Equals(RelevanceFeedback, other.RelevanceFeedback) &&
