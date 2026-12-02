@@ -58,6 +58,8 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Memory), TypeInfoPropertyName = "Memory2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Datatype), TypeInfoPropertyName = "Datatype2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.MultiVectorConfig))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IndexingAlgorithm), TypeInfoPropertyName = "IndexingAlgorithm2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IndexingEffort), TypeInfoPropertyName = "IndexingEffort2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ScalarQuantization))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ProductQuantization))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.BinaryQuantization))]
@@ -185,6 +187,8 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Distance?), TypeInfoPropertyName = "NullableDistance2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Memory?), TypeInfoPropertyName = "NullableMemory2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Datatype?), TypeInfoPropertyName = "NullableDatatype2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IndexingAlgorithm?), TypeInfoPropertyName = "NullableIndexingAlgorithm2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IndexingEffort?), TypeInfoPropertyName = "NullableIndexingEffort2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ScalarType?), TypeInfoPropertyName = "NullableScalarType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.CompressionRatio?), TypeInfoPropertyName = "NullableCompressionRatio2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.BinaryQuantizationEncoding?), TypeInfoPropertyName = "NullableBinaryQuantizationEncoding2")]
@@ -324,6 +328,14 @@ namespace Qdrant
                     || typeToConvert == typeof(global::Qdrant.Memory)
 
                     || typeToConvert == typeof(global::Qdrant.Memory?)
+
+                    || typeToConvert == typeof(global::Qdrant.IndexingAlgorithm)
+
+                    || typeToConvert == typeof(global::Qdrant.IndexingAlgorithm?)
+
+                    || typeToConvert == typeof(global::Qdrant.IndexingEffort)
+
+                    || typeToConvert == typeof(global::Qdrant.IndexingEffort?)
 
                     || typeToConvert == typeof(global::Qdrant.ScalarType)
 
@@ -488,6 +500,26 @@ namespace Qdrant
                 if (typeToConvert == typeof(global::Qdrant.Memory?))
                 {
                     return new global::Qdrant.JsonConverters.MemoryNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.IndexingAlgorithm))
+                {
+                    return new global::Qdrant.JsonConverters.IndexingAlgorithmJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.IndexingAlgorithm?))
+                {
+                    return new global::Qdrant.JsonConverters.IndexingAlgorithmNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.IndexingEffort))
+                {
+                    return new global::Qdrant.JsonConverters.IndexingEffortJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.IndexingEffort?))
+                {
+                    return new global::Qdrant.JsonConverters.IndexingEffortNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Qdrant.ScalarType))
