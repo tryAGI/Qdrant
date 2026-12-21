@@ -88,6 +88,12 @@ namespace Qdrant
         public global::Qdrant.ShardUpdateQueueInfo? UpdateQueue { get; set; }
 
         /// <summary>
+        /// History of the shard's data, as generations of updates. Replicas that share a generation have the same data up to where it ends on either of them, so they can be synced with partial snapshots.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("history")]
+        public global::Qdrant.ShardHistory? History { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -123,6 +129,9 @@ namespace Qdrant
         /// <param name="updateQueue">
         /// Update queue status
         /// </param>
+        /// <param name="history">
+        /// History of the shard's data, as generations of updates. Replicas that share a generation have the same data up to where it ends on either of them, so they can be synced with partial snapshots.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -139,7 +148,8 @@ namespace Qdrant
             global::Qdrant.OptimizerTelemetry? optimizations,
             bool? asyncScorer,
             global::System.Collections.Generic.Dictionary<string, long>? indexedOnlyExcludedVectors,
-            global::Qdrant.ShardUpdateQueueInfo? updateQueue)
+            global::Qdrant.ShardUpdateQueueInfo? updateQueue,
+            global::Qdrant.ShardHistory? history)
         {
             this.VariantName = variantName;
             this.Status = status;
@@ -154,6 +164,7 @@ namespace Qdrant
             this.AsyncScorer = asyncScorer;
             this.IndexedOnlyExcludedVectors = indexedOnlyExcludedVectors;
             this.UpdateQueue = updateQueue;
+            this.History = history;
         }
 
         /// <summary>

@@ -121,8 +121,8 @@ namespace Qdrant
             : throw new global::System.InvalidOperationException($"Expected union variant 'VectorStructVariant3' but the value was {ToString()}.");
 
         /// <summary>
-        /// WARN: Work-in-progress, unimplemented<br/>
-        /// Text document for embedding. Requires inference infrastructure, unimplemented.
+        /// Text document to be embedded into a vector by the specified model.<br/>
+        /// The `qdrant/bm25` model is computed by Qdrant itself and works everywhere. Other models require Qdrant Cloud Inference.
         /// </summary>
 #if NET6_0_OR_GREATER
         public global::Qdrant.Document? Document { get; init; }
@@ -159,8 +159,8 @@ namespace Qdrant
             : throw new global::System.InvalidOperationException($"Expected union variant 'Document' but the value was {ToString()}.");
 
         /// <summary>
-        /// WARN: Work-in-progress, unimplemented<br/>
-        /// Image object for embedding. Requires inference infrastructure, unimplemented.
+        /// Image to be embedded into a vector by the specified model.<br/>
+        /// Requires Qdrant Cloud Inference.
         /// </summary>
 #if NET6_0_OR_GREATER
         public global::Qdrant.Image? Image { get; init; }
@@ -197,8 +197,8 @@ namespace Qdrant
             : throw new global::System.InvalidOperationException($"Expected union variant 'Image' but the value was {ToString()}.");
 
         /// <summary>
-        /// WARN: Work-in-progress, unimplemented<br/>
-        /// Custom object for embedding. Requires inference infrastructure, unimplemented.
+        /// Custom object to be embedded into a vector by the specified model.<br/>
+        /// Requires Qdrant Cloud Inference.
         /// </summary>
 #if NET6_0_OR_GREATER
         public global::Qdrant.InferenceObject? InferenceObject { get; init; }

@@ -42,6 +42,7 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QuantizationConfig))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.StrictModeConfigOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Payload))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.RescoringStrategy), TypeInfoPropertyName = "RescoringStrategy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.VectorsConfig), TypeInfoPropertyName = "VectorsConfig2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ShardingMethod), TypeInfoPropertyName = "ShardingMethod2")]
     #pragma warning disable CS0618 // This registration names a deprecated API model.
@@ -179,6 +180,7 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(long?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.OptimizersStatusEnum?), TypeInfoPropertyName = "NullableOptimizersStatusEnum2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.RescoringStrategy?), TypeInfoPropertyName = "NullableRescoringStrategy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.VectorsConfig?), TypeInfoPropertyName = "NullableVectorsConfig2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ShardingMethod?), TypeInfoPropertyName = "NullableShardingMethod2")]
     #pragma warning disable CS0618 // This registration names a deprecated API model.
@@ -372,6 +374,10 @@ namespace Qdrant
                     || typeToConvert == typeof(global::Qdrant.Modifier)
 
                     || typeToConvert == typeof(global::Qdrant.Modifier?)
+
+                    || typeToConvert == typeof(global::Qdrant.RescoringStrategy)
+
+                    || typeToConvert == typeof(global::Qdrant.RescoringStrategy?)
 
                     || typeToConvert == typeof(global::Qdrant.PayloadSchemaType)
 
@@ -610,6 +616,16 @@ namespace Qdrant
                 if (typeToConvert == typeof(global::Qdrant.Modifier?))
                 {
                     return new global::Qdrant.JsonConverters.ModifierNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.RescoringStrategy))
+                {
+                    return new global::Qdrant.JsonConverters.RescoringStrategyJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.RescoringStrategy?))
+                {
+                    return new global::Qdrant.JsonConverters.RescoringStrategyNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Qdrant.PayloadSchemaType))

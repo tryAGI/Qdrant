@@ -4,8 +4,8 @@
 namespace Qdrant
 {
     /// <summary>
-    /// WARN: Work-in-progress, unimplemented<br/>
-    /// Custom object for embedding. Requires inference infrastructure, unimplemented.
+    /// Custom object to be embedded into a vector by the specified model.<br/>
+    /// Requires Qdrant Cloud Inference.
     /// </summary>
     public sealed partial class InferenceObject
     {

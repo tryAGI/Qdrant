@@ -84,6 +84,12 @@ namespace Qdrant
         public global::Qdrant.LookupLocation? LookupFrom { get; set; }
 
         /// <summary>
+        /// Options for returning the score of each point in every prefetch of the request. Default is false. The scores are returned in the `prefetch` field of each point, in the same shape as the request's `prefetch`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("with_prefetch_scores")]
+        public global::Qdrant.WithPrefetchScores? WithPrefetchScores { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -128,6 +134,9 @@ namespace Qdrant
         /// The location to use for IDs lookup, if not specified - use the current collection and the 'using' vector Note: the other collection vectors should have the same vector size as the 'using' vector in the current collection<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
+        /// <param name="withPrefetchScores">
+        /// Options for returning the score of each point in every prefetch of the request. Default is false. The scores are returned in the `prefetch` field of each point, in the same shape as the request's `prefetch`.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -143,7 +152,8 @@ namespace Qdrant
             long? offset,
             global::Qdrant.WithVector? withVector,
             global::Qdrant.WithPayloadInterface? withPayload,
-            global::Qdrant.LookupLocation? lookupFrom)
+            global::Qdrant.LookupLocation? lookupFrom,
+            global::Qdrant.WithPrefetchScores? withPrefetchScores)
         {
             this.ShardKey = shardKey;
             this.Prefetch = prefetch;
@@ -157,6 +167,7 @@ namespace Qdrant
             this.WithVector = withVector;
             this.WithPayload = withPayload;
             this.LookupFrom = lookupFrom;
+            this.WithPrefetchScores = withPrefetchScores;
         }
 
         /// <summary>

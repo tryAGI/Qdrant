@@ -54,6 +54,12 @@ namespace Qdrant
         public global::Qdrant.Payload? Metadata { get; set; }
 
         /// <summary>
+        /// How a search that rescores quantized results splits the rescoring across segments. Not shown if `auto`, the strategy recommended by this version (`by_shard`).
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("rescoring_strategy")]
+        public global::Qdrant.RescoringStrategy? RescoringStrategy { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -75,6 +81,9 @@ namespace Qdrant
         /// <param name="metadata">
         /// Arbitrary JSON metadata for the collection This can be used to store application-specific information such as creation time, migration data, inference model info, etc.
         /// </param>
+        /// <param name="rescoringStrategy">
+        /// How a search that rescores quantized results splits the rescoring across segments. Not shown if `auto`, the strategy recommended by this version (`by_shard`).
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -85,7 +94,8 @@ namespace Qdrant
             global::Qdrant.WalConfig? walConfig,
             global::Qdrant.QuantizationConfig? quantizationConfig,
             global::Qdrant.StrictModeConfigOutput? strictModeConfig,
-            global::Qdrant.Payload? metadata)
+            global::Qdrant.Payload? metadata,
+            global::Qdrant.RescoringStrategy? rescoringStrategy)
         {
             this.Params = @params ?? throw new global::System.ArgumentNullException(nameof(@params));
             this.HnswConfig = hnswConfig ?? throw new global::System.ArgumentNullException(nameof(hnswConfig));
@@ -94,6 +104,7 @@ namespace Qdrant
             this.QuantizationConfig = quantizationConfig;
             this.StrictModeConfig = strictModeConfig;
             this.Metadata = metadata;
+            this.RescoringStrategy = rescoringStrategy;
         }
 
         /// <summary>

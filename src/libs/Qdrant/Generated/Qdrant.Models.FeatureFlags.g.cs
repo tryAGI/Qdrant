@@ -123,8 +123,8 @@ namespace Qdrant
 
         /// <summary>
         /// Build the main HNSW graph of large segments with PiPNN instead of inserting point by point. When disabled, PiPNN is *never* used and graphs are built with HNSW, whatever the `indexing_algorithm` of the HNSW config. When enabled, the `auto` algorithm uses PiPNN where it applies: segments that are large enough, have no older graph to build from, and whose vectors support it. Only changes how graphs are built: the resulting graph has the same format either way.<br/>
-        /// Disabled by default.<br/>
-        /// Default Value: false
+        /// Enabled by default.<br/>
+        /// Default Value: true
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("pipnn_graph_building")]
         public bool? PipnnGraphBuilding { get; set; }
@@ -216,8 +216,8 @@ namespace Qdrant
         /// </param>
         /// <param name="pipnnGraphBuilding">
         /// Build the main HNSW graph of large segments with PiPNN instead of inserting point by point. When disabled, PiPNN is *never* used and graphs are built with HNSW, whatever the `indexing_algorithm` of the HNSW config. When enabled, the `auto` algorithm uses PiPNN where it applies: segments that are large enough, have no older graph to build from, and whose vectors support it. Only changes how graphs are built: the resulting graph has the same format either way.<br/>
-        /// Disabled by default.<br/>
-        /// Default Value: false
+        /// Enabled by default.<br/>
+        /// Default Value: true
         /// </param>
         /// <param name="serverlessCompatible">
         /// Serverless-compatible deployment mode. Implies [`Self::write_segment_manifest`], [`Self::append_only_mutations`], [`Self::compact_bitmask`], [`Self::append_only_storages`], [`Self::compact_logstore_tracker`] and [`Self::versioned_deletes`].<br/>
