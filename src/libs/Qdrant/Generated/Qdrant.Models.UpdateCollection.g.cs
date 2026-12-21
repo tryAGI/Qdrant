@@ -58,6 +58,12 @@ namespace Qdrant
         public global::Qdrant.Payload? Metadata { get; set; }
 
         /// <summary>
+        /// How a search that rescores quantized results splits the rescoring across segments. Takes effect on the next search; nothing is rebuilt. `auto` returns to the strategy recommended by this version. If none - it is left unchanged.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("rescoring_strategy")]
+        public global::Qdrant.RescoringStrategy? RescoringStrategy { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -89,6 +95,9 @@ namespace Qdrant
         /// <param name="metadata">
         /// Metadata to update for the collection. If provided, this will merge with existing metadata. Individual keys can be removed by setting their value to `null`.
         /// </param>
+        /// <param name="rescoringStrategy">
+        /// How a search that rescores quantized results splits the rescoring across segments. Takes effect on the next search; nothing is rebuilt. `auto` returns to the strategy recommended by this version. If none - it is left unchanged.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -100,7 +109,8 @@ namespace Qdrant
             global::Qdrant.QuantizationConfigDiff? quantizationConfig,
             global::System.Collections.Generic.Dictionary<string, global::Qdrant.SparseVectorParams>? sparseVectors,
             global::Qdrant.StrictModeConfig? strictModeConfig,
-            global::Qdrant.Payload? metadata)
+            global::Qdrant.Payload? metadata,
+            global::Qdrant.RescoringStrategy? rescoringStrategy)
         {
             this.Vectors = vectors;
             this.OptimizersConfig = optimizersConfig;
@@ -110,6 +120,7 @@ namespace Qdrant
             this.SparseVectors = sparseVectors;
             this.StrictModeConfig = strictModeConfig;
             this.Metadata = metadata;
+            this.RescoringStrategy = rescoringStrategy;
         }
 
         /// <summary>

@@ -42,6 +42,7 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QuantizationConfig))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.StrictModeConfigOutput))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Payload))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.RescoringStrategy), TypeInfoPropertyName = "RescoringStrategy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.VectorsConfig), TypeInfoPropertyName = "VectorsConfig2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ShardingMethod), TypeInfoPropertyName = "ShardingMethod2")]
     #pragma warning disable CS0618 // This registration names a deprecated API model.
@@ -140,6 +141,8 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.SparseVector))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<long>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ScoredPoint))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Qdrant.PrefetchResult?>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.PrefetchResult))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.UpdateResult))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.UpdateStatus), TypeInfoPropertyName = "UpdateStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ScrollRequest))]
@@ -320,6 +323,7 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.SegmentTelemetry))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.OptimizerTelemetry))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ShardUpdateQueueInfo))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ShardHistory))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.SegmentInfo))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.SegmentConfig))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Qdrant.VectorIndexSearchesTelemetry>))]
@@ -367,6 +371,8 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.TrackerStatusEnum), TypeInfoPropertyName = "TrackerStatusEnum2_3")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.TrackerStatusEnum2))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.TrackerStatusEnum3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Qdrant.ShardGeneration>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ShardGeneration))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ReshardingStage), TypeInfoPropertyName = "ReshardingStage2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ShardCleanStatusTelemetryEnum), TypeInfoPropertyName = "ShardCleanStatusTelemetryEnum2_3")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ShardCleanStatusTelemetryEnum2))]
@@ -448,6 +454,7 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QueryInterface))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.SearchParams))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.LookupLocation))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.WithPrefetchScores))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.VectorInput), TypeInfoPropertyName = "VectorInput2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Query), TypeInfoPropertyName = "Query2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.NearestQuery))]
@@ -506,13 +513,6 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.FeedbackStrategy), TypeInfoPropertyName = "FeedbackStrategy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.NaiveFeedbackStrategy))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.NaiveFeedbackStrategyParams))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.TextInterface), TypeInfoPropertyName = "TextInterface2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.TextQueryInput))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.TextQueryScoring))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Bm25Scoring))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Bm25Params))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QuantizationSearchParams))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.AcornSearchParams))]
     internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -523,6 +523,13 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
         DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
     )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.TextInterface), TypeInfoPropertyName = "TextInterface2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.TextQueryInput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.TextQueryScoring))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Bm25Scoring))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Bm25Params))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QuantizationSearchParams))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.AcornSearchParams))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IdfParams))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IdfScope), TypeInfoPropertyName = "IdfScope2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.IdfCorpusParams))]
@@ -582,6 +589,8 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QuotaUsage))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Qdrant.PeerQuotaUsage>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.PeerQuotaUsage))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.SetSharedIndexing))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.SharedIndexingStatus))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.RecoverFromUploadedSnapshotRequest))]
     #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(byte[]))]
@@ -595,6 +604,8 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ClearIssuesResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ClusterStatusResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ClusterTelemetryResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.GetSharedIndexingResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.UpdateSharedIndexingResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.RecoverCurrentPeerResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.RemovePeerResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.GetQuotasResponse))]
@@ -666,6 +677,7 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(long?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.OptimizersStatusEnum?), TypeInfoPropertyName = "NullableOptimizersStatusEnum2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.RescoringStrategy?), TypeInfoPropertyName = "NullableRescoringStrategy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.VectorsConfig?), TypeInfoPropertyName = "NullableVectorsConfig2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ShardingMethod?), TypeInfoPropertyName = "NullableShardingMethod2")]
     #pragma warning disable CS0618 // This registration names a deprecated API model.
@@ -802,6 +814,7 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<float>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::System.Collections.Generic.List<float>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<long>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Qdrant.PrefetchResult?>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.AnyOf<global::Qdrant.Condition?, global::System.Collections.Generic.List<global::Qdrant.Condition>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Qdrant.Condition>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Qdrant.GeoLineString>))]
@@ -831,6 +844,7 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Qdrant.PayloadIndexTelemetry>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Qdrant.TrackerTelemetry>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::System.Guid>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Qdrant.ShardGeneration>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Qdrant.AliasDescription>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Qdrant.PointVectors>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Qdrant.ScoredPoint>))]
@@ -950,6 +964,7 @@ namespace Qdrant
             options.Converters.Add(new global::Qdrant.JsonConverters.TextInterfaceJsonConverter());
             options.Converters.Add(new global::Qdrant.JsonConverters.TextQueryScoringJsonConverter());
             options.Converters.Add(new global::Qdrant.JsonConverters.IdfParamsJsonConverter());
+            options.Converters.Add(new global::Qdrant.JsonConverters.WithPrefetchScoresJsonConverter());
             options.Converters.Add(new global::Qdrant.JsonConverters.WithLookupInterfaceJsonConverter());
             options.Converters.Add(new global::Qdrant.JsonConverters.FacetValueJsonConverter());
             options.Converters.Add(new global::Qdrant.JsonConverters.VectorNameConfigJsonConverter());
@@ -1042,6 +1057,10 @@ namespace Qdrant
                     || typeToConvert == typeof(global::Qdrant.Modifier)
 
                     || typeToConvert == typeof(global::Qdrant.Modifier?)
+
+                    || typeToConvert == typeof(global::Qdrant.RescoringStrategy)
+
+                    || typeToConvert == typeof(global::Qdrant.RescoringStrategy?)
 
                     || typeToConvert == typeof(global::Qdrant.PayloadSchemaType)
 
@@ -1452,6 +1471,16 @@ namespace Qdrant
                 if (typeToConvert == typeof(global::Qdrant.Modifier?))
                 {
                     return new global::Qdrant.JsonConverters.ModifierNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.RescoringStrategy))
+                {
+                    return new global::Qdrant.JsonConverters.RescoringStrategyJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Qdrant.RescoringStrategy?))
+                {
+                    return new global::Qdrant.JsonConverters.RescoringStrategyNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Qdrant.PayloadSchemaType))

@@ -78,6 +78,12 @@ namespace Qdrant
         public global::Qdrant.PartialSnapshotTelemetry? PartialSnapshot { get; set; }
 
         /// <summary>
+        /// History of the replica's data, as generations of updates. Replicas that share a generation have the same data up to where it ends on either of them, so they can be synced with partial snapshots.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("history")]
+        public global::Qdrant.ShardHistory? History { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -119,6 +125,9 @@ namespace Qdrant
         /// <param name="partialSnapshot">
         /// Partial snapshot telemetry
         /// </param>
+        /// <param name="history">
+        /// History of the replica's data, as generations of updates. Replicas that share a generation have the same data up to where it ends on either of them, so they can be synced with partial snapshots.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -133,7 +142,8 @@ namespace Qdrant
             long? numVectors,
             global::System.Collections.Generic.Dictionary<string, long>? numVectorsByName,
             global::Qdrant.ShardCleanStatusTelemetry? shardCleaningStatus,
-            global::Qdrant.PartialSnapshotTelemetry? partialSnapshot)
+            global::Qdrant.PartialSnapshotTelemetry? partialSnapshot,
+            global::Qdrant.ShardHistory? history)
         {
             this.PeerId = peerId;
             this.State = state;
@@ -146,6 +156,7 @@ namespace Qdrant
             this.NumVectorsByName = numVectorsByName;
             this.ShardCleaningStatus = shardCleaningStatus;
             this.PartialSnapshot = partialSnapshot;
+            this.History = history;
         }
 
         /// <summary>

@@ -73,6 +73,12 @@ namespace Qdrant
         public global::Qdrant.IdTrackerParams? IdTracker { get; set; }
 
         /// <summary>
+        /// How a search that rescores quantized results splits the rescoring across segments. Default: `auto`, the strategy recommended by this version (`by_shard`).
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("rescoring_strategy")]
+        public global::Qdrant.RescoringStrategy? RescoringStrategy { get; set; }
+
+        /// <summary>
         /// Custom params for HNSW index. If none - values from service configuration file are used.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("hnsw_config")]
@@ -155,6 +161,9 @@ namespace Qdrant
         /// Configuration of the point id tracker<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
+        /// <param name="rescoringStrategy">
+        /// How a search that rescores quantized results splits the rescoring across segments. Default: `auto`, the strategy recommended by this version (`by_shard`).
+        /// </param>
         /// <param name="hnswConfig">
         /// Custom params for HNSW index. If none - values from service configuration file are used.
         /// </param>
@@ -188,6 +197,7 @@ namespace Qdrant
             long? writeConsistencyFactor,
             global::Qdrant.PayloadStorageParams? payload,
             global::Qdrant.IdTrackerParams? idTracker,
+            global::Qdrant.RescoringStrategy? rescoringStrategy,
             global::Qdrant.HnswConfigDiff? hnswConfig,
             global::Qdrant.WalConfigDiff? walConfig,
             global::Qdrant.OptimizersConfigDiff? optimizersConfig,
@@ -203,6 +213,7 @@ namespace Qdrant
             this.WriteConsistencyFactor = writeConsistencyFactor;
             this.Payload = payload;
             this.IdTracker = idTracker;
+            this.RescoringStrategy = rescoringStrategy;
             this.HnswConfig = hnswConfig;
             this.WalConfig = walConfig;
             this.OptimizersConfig = optimizersConfig;

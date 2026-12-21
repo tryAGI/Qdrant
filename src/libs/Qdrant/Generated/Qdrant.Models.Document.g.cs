@@ -4,8 +4,8 @@
 namespace Qdrant
 {
     /// <summary>
-    /// WARN: Work-in-progress, unimplemented<br/>
-    /// Text document for embedding. Requires inference infrastructure, unimplemented.
+    /// Text document to be embedded into a vector by the specified model.<br/>
+    /// The `qdrant/bm25` model is computed by Qdrant itself and works everywhere. Other models require Qdrant Cloud Inference.
     /// </summary>
     public sealed partial class Document
     {
@@ -28,7 +28,7 @@ namespace Qdrant
         public required string Model { get; set; }
 
         /// <summary>
-        /// Additional options for the model, will be passed to the inference service as-is. See model cards for available options.
+        /// Additional options for the model. For the `qdrant/bm25` model, these are the BM25 parameters. For other models, they are passed to the inference service as-is; see model cards for available options.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("options")]
         public global::Qdrant.DocumentOptions? Options { get; set; }
@@ -51,7 +51,7 @@ namespace Qdrant
         /// Example: jinaai/jina-embeddings-v2-base-en
         /// </param>
         /// <param name="options">
-        /// Additional options for the model, will be passed to the inference service as-is. See model cards for available options.
+        /// Additional options for the model. For the `qdrant/bm25` model, these are the BM25 parameters. For other models, they are passed to the inference service as-is; see model cards for available options.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

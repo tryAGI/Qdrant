@@ -60,6 +60,8 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.SparseVector))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<long>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.ScoredPoint))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Qdrant.PrefetchResult?>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.PrefetchResult))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Filter))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.OrderByInterface))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.AnyOf<global::Qdrant.Condition?, global::System.Collections.Generic.IList<global::Qdrant.Condition>>), TypeInfoPropertyName = "AnyOfConditionIListCondition2")]
@@ -121,6 +123,7 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.QueryInterface))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.SearchParams))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.LookupLocation))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.WithPrefetchScores))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.VectorInput), TypeInfoPropertyName = "VectorInput2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.Query), TypeInfoPropertyName = "Query2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.NearestQuery))]
@@ -262,6 +265,7 @@ namespace Qdrant
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<float>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::System.Collections.Generic.List<float>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<long>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Qdrant.PrefetchResult?>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Qdrant.AnyOf<global::Qdrant.Condition?, global::System.Collections.Generic.List<global::Qdrant.Condition>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Qdrant.Condition>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Qdrant.GeoLineString>))]
@@ -354,6 +358,7 @@ namespace Qdrant
             options.Converters.Add(new global::Qdrant.JsonConverters.TextInterfaceJsonConverter());
             options.Converters.Add(new global::Qdrant.JsonConverters.TextQueryScoringJsonConverter());
             options.Converters.Add(new global::Qdrant.JsonConverters.IdfParamsJsonConverter());
+            options.Converters.Add(new global::Qdrant.JsonConverters.WithPrefetchScoresJsonConverter());
             options.Converters.Add(new global::Qdrant.JsonConverters.WithLookupInterfaceJsonConverter());
             options.Converters.Add(new global::Qdrant.JsonConverters.MatchConditionJsonConverter());
             options.Converters.Add(new global::Qdrant.JsonConverters.AnyOfJsonConverter<global::Qdrant.Condition?, global::System.Collections.Generic.IList<global::Qdrant.Condition>>());

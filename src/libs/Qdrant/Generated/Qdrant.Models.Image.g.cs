@@ -4,8 +4,8 @@
 namespace Qdrant
 {
     /// <summary>
-    /// WARN: Work-in-progress, unimplemented<br/>
-    /// Image object for embedding. Requires inference infrastructure, unimplemented.
+    /// Image to be embedded into a vector by the specified model.<br/>
+    /// Requires Qdrant Cloud Inference.
     /// </summary>
     public sealed partial class Image
     {

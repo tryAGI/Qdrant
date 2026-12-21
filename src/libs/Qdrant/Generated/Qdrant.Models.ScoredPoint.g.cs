@@ -59,6 +59,12 @@ namespace Qdrant
         public global::Qdrant.OrderValue? OrderValue { get; set; }
 
         /// <summary>
+        /// Results of the point in each prefetch of the request, returned if `with_prefetch_scores` is enabled. Element `i` belongs to the prefetch `i` of the request. `null` if the point did not come out of that prefetch.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("prefetch")]
+        public global::System.Collections.Generic.IList<global::Qdrant.PrefetchResult?>? Prefetch { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -90,6 +96,9 @@ namespace Qdrant
         /// <param name="orderValue">
         /// Order-by value
         /// </param>
+        /// <param name="prefetch">
+        /// Results of the point in each prefetch of the request, returned if `with_prefetch_scores` is enabled. Element `i` belongs to the prefetch `i` of the request. `null` if the point did not come out of that prefetch.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -100,7 +109,8 @@ namespace Qdrant
             global::Qdrant.Payload? payload,
             global::Qdrant.VectorStructOutput? vector,
             global::Qdrant.ShardKey? shardKey,
-            global::Qdrant.OrderValue? orderValue)
+            global::Qdrant.OrderValue? orderValue,
+            global::System.Collections.Generic.IList<global::Qdrant.PrefetchResult?>? prefetch)
         {
             this.Id = id;
             this.Version = version;
@@ -109,6 +119,7 @@ namespace Qdrant
             this.Vector = vector;
             this.ShardKey = shardKey;
             this.OrderValue = orderValue;
+            this.Prefetch = prefetch;
         }
 
         /// <summary>

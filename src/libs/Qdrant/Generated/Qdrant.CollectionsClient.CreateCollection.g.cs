@@ -567,6 +567,9 @@ namespace Qdrant
         /// Configuration of the point id tracker<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
+        /// <param name="rescoringStrategy">
+        /// How a search that rescores quantized results splits the rescoring across segments. Default: `auto`, the strategy recommended by this version (`by_shard`).
+        /// </param>
         /// <param name="hnswConfig">
         /// Custom params for HNSW index. If none - values from service configuration file are used.
         /// </param>
@@ -602,6 +605,7 @@ namespace Qdrant
             long? writeConsistencyFactor = default,
             global::Qdrant.PayloadStorageParams? payload = default,
             global::Qdrant.IdTrackerParams? idTracker = default,
+            global::Qdrant.RescoringStrategy? rescoringStrategy = default,
             global::Qdrant.HnswConfigDiff? hnswConfig = default,
             global::Qdrant.WalConfigDiff? walConfig = default,
             global::Qdrant.OptimizersConfigDiff? optimizersConfig = default,
@@ -621,6 +625,7 @@ namespace Qdrant
                 WriteConsistencyFactor = writeConsistencyFactor,
                 Payload = payload,
                 IdTracker = idTracker,
+                RescoringStrategy = rescoringStrategy,
                 HnswConfig = hnswConfig,
                 WalConfig = walConfig,
                 OptimizersConfig = optimizersConfig,

@@ -605,6 +605,9 @@ namespace Qdrant
         /// The location to use for IDs lookup, if not specified - use the current collection and the 'using' vector Note: the other collection vectors should have the same vector size as the 'using' vector in the current collection<br/>
         /// Default Value: openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464
         /// </param>
+        /// <param name="withPrefetchScores">
+        /// Options for returning the score of each point in every prefetch of the request. Default is false. The scores are returned in the `prefetch` field of each point, in the same shape as the request's `prefetch`.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -624,6 +627,7 @@ namespace Qdrant
             global::Qdrant.WithVector? withVector = default,
             global::Qdrant.WithPayloadInterface? withPayload = default,
             global::Qdrant.LookupLocation? lookupFrom = default,
+            global::Qdrant.WithPrefetchScores? withPrefetchScores = default,
             global::Qdrant.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -641,6 +645,7 @@ namespace Qdrant
                 WithVector = withVector,
                 WithPayload = withPayload,
                 LookupFrom = lookupFrom,
+                WithPrefetchScores = withPrefetchScores,
             };
 
             return await QueryPointsAsync(

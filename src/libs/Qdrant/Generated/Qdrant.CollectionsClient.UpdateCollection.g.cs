@@ -557,6 +557,9 @@ namespace Qdrant
         /// <param name="metadata">
         /// Metadata to update for the collection. If provided, this will merge with existing metadata. Individual keys can be removed by setting their value to `null`.
         /// </param>
+        /// <param name="rescoringStrategy">
+        /// How a search that rescores quantized results splits the rescoring across segments. Takes effect on the next search; nothing is rebuilt. `auto` returns to the strategy recommended by this version. If none - it is left unchanged.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -571,6 +574,7 @@ namespace Qdrant
             global::System.Collections.Generic.Dictionary<string, global::Qdrant.SparseVectorParams>? sparseVectors = default,
             global::Qdrant.StrictModeConfig? strictModeConfig = default,
             global::Qdrant.Payload? metadata = default,
+            global::Qdrant.RescoringStrategy? rescoringStrategy = default,
             global::Qdrant.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -584,6 +588,7 @@ namespace Qdrant
                 SparseVectors = sparseVectors,
                 StrictModeConfig = strictModeConfig,
                 Metadata = metadata,
+                RescoringStrategy = rescoringStrategy,
             };
 
             return await UpdateCollectionAsync(
